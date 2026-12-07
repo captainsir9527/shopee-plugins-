@@ -1,0 +1,246 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  min-height: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 12px;
+}
+
+.container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+header h1 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+header .subtitle {
+  font-size: 12px;
+  color: #888;
+}
+
+.info-section {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.info-item:first-child {
+  border-bottom: 1px solid #e9ecef;
+  padding-bottom: 6px;
+  margin-bottom: 2px;
+}
+
+.info-item .label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.info-item .value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+
+#status {
+  color: #28a745;
+}
+
+#status.collecting {
+  color: #ffc107;
+  animation: pulse 1.5s infinite;
+}
+
+#status.error {
+  color: #dc3545;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.progress-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #28a745, #20c997);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #666;
+  font-weight: 600;
+  min-width: 40px;
+  text-align: right;
+}
+
+.message-section {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+  min-height: 44px;
+}
+
+.message {
+  font-size: 13px;
+  color: #856404;
+  line-height: 1.5;
+}
+
+.message.success {
+  background: #d4edda;
+  border-color: #28a745;
+  color: #155724;
+}
+
+.message.error {
+  background: #f8d7da;
+  border-color: #dc3545;
+  color: #721c24;
+}
+
+.export-name { margin-bottom: 16px; }
+.export-name label { display: block; margin-bottom: 8px; color: #666; font-size: 13px; }
+.export-name input { width: 100%; border: 1px solid #cdd6dd; border-radius: 8px; padding: 10px; font-size: 14px; outline-color: #ee4d2d; }
+
+.button-section {
+  display: flex;
+  gap: 12px;
+}
+
+.batch-entry {
+  margin-top: 12px;
+}
+
+.btn-batch {
+  width: 100%;
+  background: #fff4ef;
+  color: #cf482c;
+  border: 1px solid #f2b6a7;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ee4d2d, #ff6633);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #d63d1e, #ee5522);
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+}
+
+.btn-secondary:not(:disabled) {
+  background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: linear-gradient(135deg, #218838, #1abc9c);
+}
+
+footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+footer p {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+footer p:last-child {
+  margin-bottom: 0;
+}
+
+.review-limit-section { margin-bottom: 12px; }
+.review-limit-section > label { display: block; margin-bottom: 8px; color: #444; font-size: 13px; font-weight: 600; }
+.review-limit-control { display: flex; align-items: stretch; width: 100%; }
+.review-limit-control button { width: 44px; min-height: 38px; border: 1px solid #d8dde3; border-radius: 6px; background: #f8f9fa; color: #333; font-size: 20px; cursor: pointer; }
+.review-limit-control button:hover:not(:disabled) { background: #fff0e9; border-color: #ee4d2d; }
+.review-limit-control button:disabled { opacity: .4; cursor: not-allowed; }
+.review-limit-control button:focus-visible { outline: 2px solid #ee4d2d; outline-offset: 2px; }
+.review-limit-control output { flex: 1; margin: 0 8px; border: 1px solid #d8dde3; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #333; }
+.review-limit-help { margin-top: 6px; color: #888; font-size: 11px; line-height: 1.5; }

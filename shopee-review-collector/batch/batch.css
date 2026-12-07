@@ -1,0 +1,55 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #26313c;
+  background: #f4f6f8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 56px; }
+header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 24px; }
+h1 { margin: 3px 0 8px; font-size: 30px; }
+h2 { margin: 0; font-size: 18px; }
+p { margin: 0; line-height: 1.55; }
+.eyebrow { color: #ee4d2d; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+header p:last-child, footer { color: #697782; font-size: 14px; }
+.badge { white-space: nowrap; background: #fff0e9; color: #b94627; border-radius: 100px; padding: 8px 14px; font-size: 13px; font-weight: 700; }
+.card { background: #fff; border: 1px solid #e7eaee; border-radius: 14px; box-shadow: 0 6px 24px rgba(35, 51, 68, .05); padding: 24px; margin-bottom: 20px; }
+label { display: block; font-weight: 700; margin-bottom: 10px; }
+input[type="text"] { width: 100%; border: 1px solid #cdd6dd; border-radius: 9px; padding: 12px 14px; margin-bottom: 18px; font: 14px/1.5 "Microsoft YaHei", Arial, sans-serif; outline-color: #ee4d2d; }
+textarea { width: 100%; resize: vertical; border: 1px solid #cdd6dd; border-radius: 9px; padding: 14px; font: 13px/1.55 Consolas, "Microsoft YaHei", monospace; outline-color: #ee4d2d; }
+.input-stats { margin-top: 10px; color: #485663; font-size: 14px; }
+.invalid-rows { margin-top: 10px; padding: 10px 12px; background: #fff3ef; color: #a43e25; border-radius: 8px; font-size: 13px; white-space: pre-wrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+button { border: 1px solid #cdd6dd; border-radius: 8px; background: #fff; padding: 10px 15px; font-size: 14px; font-weight: 650; cursor: pointer; color: #334454; }
+button.primary { background: #ee4d2d; border-color: #ee4d2d; color: #fff; }
+button:hover:not(:disabled) { filter: brightness(.96); }
+button:disabled { cursor: not-allowed; opacity: .45; }
+.notice { min-height: 22px; margin-top: 10px; color: #a43e25; font-size: 14px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; color: #52606d; }
+.meter { height: 9px; border-radius: 10px; background: #e7eaee; overflow: hidden; }
+.meter > div { height: 100%; width: 0; background: #ee4d2d; transition: width .3s ease; }
+.current { margin: 14px 0; font-size: 14px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 11px 9px; border-bottom: 1px solid #edf0f2; vertical-align: top; }
+th { color: #677683; font-weight: 700; background: #fafbfc; white-space: nowrap; }
+td a { color: #d4492c; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+.empty { text-align: center; color: #88949e; padding: 24px; }
+.status { font-weight: 700; white-space: nowrap; }
+.status.completed { color: #188449; }
+.status.failed, .status.paused, .status.unavailable { color: #b7432d; }
+.status.skipped, .status.stopped { color: #687784; }
+.status.scraping, .status.storing, .status.stored, .status.exporting, .status.navigating { color: #c96b0e; }
+.detail { min-width: 180px; max-width: 340px; overflow-wrap: anywhere; color: #687784; }
+.summary { margin-top: 16px; color: #4b5e6d; font-size: 14px; overflow-wrap: anywhere; }
+footer { text-align: center; }
+@media (max-width: 600px) { .container { padding: 18px 12px 36px; } header { flex-direction: column; } .card { padding: 18px; } }
+
+.link-help { margin: 8px 0; color: #687784; font-size: 13px; line-height: 1.6; }
+.review-limit-section { margin-bottom: 18px; }
+.review-limit-control { display: flex; align-items: stretch; width: 240px; max-width: 100%; gap: 8px; }
+.review-limit-control button { width: 44px; min-height: 40px; padding: 3px 8px; font-size: 22px; font-weight: 500; }
+.review-limit-control button:focus-visible { outline: 2px solid #ee4d2d; outline-offset: 2px; }
+.review-limit-control output { flex: 1; border: 1px solid #cdd6dd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; }

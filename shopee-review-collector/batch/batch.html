@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopee 东南亚五站批量采集</title>
+  <link rel="stylesheet" href="batch.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <p class="eyebrow">Shopee 商品详情与差评采集器</p>
+        <h1>东南亚五站批量采集</h1>
+        <p>印尼／菲律宾／马来西亚／越南／泰国。一行一个完整商品链接，支持五站混合。插件使用一个工作标签页，依次采集描述和 1～3 星评价。</p>
+      </div>
+      <span id="batchBadge" class="badge">未开始</span>
+    </header>
+
+    <section class="card">
+      <label for="productName">中文产品名（导出文件名）</label>
+      <input id="productName" type="text" maxlength="80" placeholder="例如：手动订枪">
+      <div class="review-limit-section">
+        <label for="reviewLimitValue">采集数量（每件商品上限）</label>
+        <div class="review-limit-control" role="group" aria-label="采集数量">
+          <button id="reviewLimitMinus" type="button" aria-label="减少采集数量" disabled>－</button>
+          <output id="reviewLimitValue" aria-live="polite">50 条</output>
+          <button id="reviewLimitPlus" type="button" aria-label="增加采集数量">＋</button>
+        </div>
+        <p class="link-help">可选范围：50、75、100、150、200 条，默认 50 条。每件商品 1～3 星合计的有效文字评价上限，不足时按实际条数采集。</p>
+        <p id="reviewLimitHint" class="link-help">开始前可调整；批次开始后数量固定，暂停继续及重试沿用本批设置。</p>
+      </div>
+      <label for="urls">商品链接</label>
+      <textarea id="urls" rows="7" spellcheck="false" placeholder="https://shopee.co.id/product/123456/111111&#10;https://shopee.ph/product/123456/222222&#10;https://shopee.com.my/product/123456/333333&#10;https://shopee.vn/product/123456/444444&#10;https://shopee.co.th/product/123456/555555"></textarea>
+      <p class="link-help">支持 shopee.co.id、shopee.ph、shopee.com.my、shopee.vn、shopee.co.th。分享短链接请先在浏览器打开，再复制地址栏中的完整商品链接。</p>
+      <div id="inputStats" class="input-stats">输入 0 · 重复 0 · 无效 0 · 有效 0</div>
+      <div id="invalidRows" class="invalid-rows" hidden></div>
+      <div class="actions">
+        <button id="startBtn" class="primary" disabled>开始批量采集</button>
+        <button id="pauseBtn" disabled>暂停</button>
+        <button id="resumeBtn" disabled>继续</button>
+        <button id="skipBtn" disabled>跳过并采下一条</button>
+        <button id="exportPartialBtn" disabled>导出已采集结果</button>
+        <button id="stopBtn" disabled>结束本批并导出</button>
+        <button id="retryFailedBtn" disabled>重试失败商品</button>
+        <button id="retrySummaryBtn" disabled>重试下载工作簿</button>
+      </div>
+      <p id="notice" class="notice" role="status"></p>
+      <p class="link-help">遇到登录或验证码：在工作标签页手动完成，商品显示后点“继续”，无需刷新。若页面仍打不开，可导出已采集结果或跳过该链接。</p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <h2>任务进度</h2>
+        <span id="progressLabel">尚无批次</span>
+      </div>
+      <div class="meter"><div id="progressFill"></div></div>
+      <p id="currentTask" class="current">粘贴链接后开始</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>站点</th><th>商品 ID</th><th>状态</th><th>1 星</th><th>2 星</th><th>3 星</th><th>有效评价</th><th>说明</th></tr></thead>
+          <tbody id="taskRows"><tr><td colspan="8" class="empty">暂无任务</td></tr></tbody>
+        </table>
+      </div>
+      <p id="summaryStatus" class="summary"></p>
+      <p id="snapshotStatus" class="summary"></p>
+    </section>
+
+    <footer>可随时导出已保存结果，采集进度不受影响。批次结束后自动下载完整 Excel：一张批次汇总表，每个商品一张工作表，未完成项明确标注。关闭页面后可从插件弹窗再次打开。</footer>
+  </main>
+  <script src="../sites.js"></script>
+  <script src="shared.js"></script>
+  <script src="batch.js"></script>
+</body>
+</html>

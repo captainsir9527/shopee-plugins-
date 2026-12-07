@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopee详情与差评采集器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Shopee详情与差评采集器</h1>
+      <p class="subtitle">印尼／菲律宾／马来西亚／越南／泰国<br>商品描述与1～3星评价</p>
+    </header>
+
+    <main>
+      <div class="info-section">
+        <div class="info-item">
+          <span class="label">状态：</span>
+          <span id="status" class="value">就绪</span>
+        </div>
+        <div class="info-item">
+          <span class="label">已采集：</span>
+          <span id="count" class="value">0 / 50</span>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-bar">
+          <div id="progress" class="progress-fill"></div>
+        </div>
+        <span id="progressText" class="progress-text">0%</span>
+      </div>
+
+      <div class="message-section">
+        <p id="message" class="message">点击开始按钮采集当前页面的差评</p>
+      </div>
+
+      <div class="review-limit-section">
+        <label for="reviewLimitValue">采集数量（每件商品上限）</label>
+        <div class="review-limit-control" role="group" aria-label="采集数量">
+          <button id="reviewLimitMinus" type="button" aria-label="减少采集数量" disabled>－</button>
+          <output id="reviewLimitValue" aria-live="polite">50 条</output>
+          <button id="reviewLimitPlus" type="button" aria-label="增加采集数量">＋</button>
+        </div>
+        <p class="review-limit-help">可选范围：50、75、100、150、200 条，默认 50 条。</p>
+        <p class="review-limit-help">1～3 星有效文字评价合计，不足按实际采集。</p>
+      </div>
+
+      <div class="export-name">
+        <label for="productName">中文产品名</label>
+        <input id="productName" type="text" maxlength="80" placeholder="例如：手动订枪">
+      </div>
+      <div class="button-section">
+        <button id="startBtn" class="btn btn-primary">开始采集</button>
+        <button id="exportBtn" class="btn btn-secondary" disabled>导出Excel</button>
+      </div>
+      <div class="batch-entry">
+        <button id="batchBtn" class="btn btn-batch">批量采集（五站混合）</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>优先采集1星 → 2星 → 3星评价</p>
+      <p>自动翻页，按所选数量上限采集有效文字评价</p>
+    </footer>
+  </div>
+
+  <script src="../sites.js"></script>
+  <script src="../batch/shared.js"></script>
+  <script src="../batch/xlsx.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

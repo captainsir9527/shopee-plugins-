@@ -30,10 +30,12 @@ zhixia-scraper/            Python 采集脚本、离线测试、链接模板
 
 | 工具 | 发行包 |
 | --- | --- |
-| Shopee 详情与差评采集器 | `Shopee详情与差评采集器_v1.7.0.zip` |
-| 知虾抓取脚本 | `知虾抓取脚本_v3.zip` |
+| Shopee 详情与差评采集器 | `Shopee-Review-Collector-v1.7.0.zip` |
+| 知虾抓取脚本 | `Zhixia-Scraper-v3.zip` |
 
-发行包为独立 zip，内容与仓库源码一致，解压即用；由维护者发布在 Releases 页面。未发布时直接用 **Code → Download ZIP** 即可。
+最新版本见 [Releases](https://github.com/captainsir9527/shopee-plugins-/releases)。发行包为独立 zip，内容与仓库源码一致，解压即用；若 Releases 暂不可用，直接用 **Code → Download ZIP** 即可。
+
+> 发行包文件名统一用英文：GitHub 在网页上传附件时会丢弃中文，导致文件名变成乱码。
 
 ## 安全与使用边界
 

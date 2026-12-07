@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "99",
+  "name": "Shopee详情与差评采集器（东南亚五站）",
+  "version": "1.7.0",
+  "description": "采集印尼、菲律宾、马来西亚、越南、泰国Shopee商品描述及1至3星评价，支持可调采集数量及五站混合批量，以中文产品名导出Excel",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://shopee.co.id/*",
+    "https://www.shopee.co.id/*",
+    "https://shopee.ph/*",
+    "https://www.shopee.ph/*",
+    "https://shopee.com.my/*",
+    "https://www.shopee.com.my/*",
+    "https://shopee.vn/*",
+    "https://www.shopee.vn/*",
+    "https://shopee.co.th/*",
+    "https://www.shopee.co.th/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Shopee 东南亚五站详情与差评采集"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://shopee.co.id/*",
+        "https://www.shopee.co.id/*",
+        "https://shopee.ph/*",
+        "https://www.shopee.ph/*",
+        "https://shopee.com.my/*",
+        "https://www.shopee.com.my/*",
+        "https://shopee.vn/*",
+        "https://www.shopee.vn/*",
+        "https://shopee.co.th/*",
+        "https://www.shopee.co.th/*"
+      ],
+      "js": [
+        "sites.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
