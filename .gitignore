@@ -1,15 +1,25 @@
-# 密钥 / 登录态 / 账号信息（绝对不入库）
+# ===== 密钥 / 登录态 / 账号信息（绝对不入库）=====
 .env
 .env.*
 *.pem
 *.key
-credentials/
-secrets/
+auth*.json
+login_state*
+storage_state*
 *cookies*.json
+*secrets*.json
 *session*.json
 *token*.json
+credentials/
+secrets/
+backup_login*/
 
-# 扩展打包产物与依赖
+# ===== 浏览器资料目录（含登录态，绝不入库）=====
+browser_profile/
+chrome-profile/
+user-data-dir/
+
+# ===== 扩展打包产物与依赖 =====
 *.crx
 *.zip
 dist/
@@ -17,30 +27,50 @@ build/
 release/
 node_modules/
 
-# 采集结果与样例数据（可能含店铺 / 买家信息）
+# ===== 采集结果与样例数据（可能含店铺 / 买家信息）=====
 data/
 exports/
 output/
+outputs/
+inputs/
 *.csv
+*.tsv
+*.ndjson
 *.jsonl
 *.xls
+*.xlsm
 *.xlsx
 *.log
+*.har
+*.tmp
+~$*.xls*
+~$*.doc*
 !docs/templates/*.xlsx
 !docs/templates/*.csv
 
-# 测试与缓存
+# ===== 链接清单（模板除外）=====
+urls*.txt
+!urls_*.txt.example
+
+# ===== 采集过程记录 =====
+验证记录/
+采集结果/
+logs/
+work/
+downloads/
+
+# ===== 测试与缓存 =====
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 .cache/
 coverage/
+.pytest_cache/
+.vscode/
+.idea/
 
-# Excel 临时文件与系统文件
-~$*.xls*
-~$*.doc*
-*.tmp
+# ===== 系统文件 =====
 Thumbs.db
 .DS_Store
 desktop.ini
